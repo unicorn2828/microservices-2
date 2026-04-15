@@ -33,4 +33,5 @@ public class DoctorController {
                 ResponseEntity.ok(response) :
                 ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
+
 }

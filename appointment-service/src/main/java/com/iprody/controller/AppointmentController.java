@@ -1,5 +1,6 @@
 package com.iprody.controller;
 
+import com.iprody.controller.docs.AppointmentControllerDocs;
 import com.iprody.dto.request.AppointmentRequest;
 import com.iprody.dto.response.AppointmentResponse;
 import com.iprody.service.AppointmentService;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/appointments")
 @RequiredArgsConstructor
-public class AppointmentController {
+public class AppointmentController implements AppointmentControllerDocs {
 
     private final AppointmentService service;
 
@@ -33,4 +34,5 @@ public class AppointmentController {
                 ResponseEntity.ok(response) :
                 ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
+
 }
