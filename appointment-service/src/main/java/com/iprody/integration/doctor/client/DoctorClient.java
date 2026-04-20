@@ -12,6 +12,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.nio.ByteBuffer;
 import java.util.Optional;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -20,9 +21,11 @@ public class DoctorClient {
     private final DoctorFeignClient doctorFeignClient;
     private final JsonMapper mapper;
 
+    private static final String IDEMPOTENCY_KEY = "e59ed808-2646-44d1-a698-af85724975ae";
+
     public ReserveResponse reserveTime(Long doctorId, ReserveRequest req) {
         try {
-            return doctorFeignClient.reserveTime(doctorId, req);
+            return doctorFeignClient.reserveTime(IDEMPOTENCY_KEY, doctorId, req);
         } catch (FeignException ex) {
             return processException(ex);
         }

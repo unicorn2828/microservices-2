@@ -21,6 +21,8 @@ public class DoctorController {
 
     @PostMapping("/{doctorId}/reserve")
     public ResponseEntity<ReserveResponse> reserve(@PathVariable Long doctorId, @RequestBody ReserveRequest request) {
+
+        // !!!
         boolean isReserved = doctorService.reserveSlot(doctorId, request.time());
 
         ReserveResponse response = ReserveResponse.builder()
